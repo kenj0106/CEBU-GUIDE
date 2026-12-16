@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore nine recommended tourist destinations in Cebu, Philippines.">
+  <title>Discover Cebu: Your Travel Guide</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#home">Discover <span>Cebu.</span></a>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- The hero photograph is set in style.css. -->
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <div class="container hero-content">
+        <p class="eyebrow">Central Visayas, Philippines</p>
+        <h1 id="home-title">Discover the <br class="hero-break">Beauty of Cebu</h1>
+        <p class="hero-intro">Welcome to Cebu. From Cebu locals to visitors from across the Philippines and around the world, everyone can find historic landmarks, mountain trails, and clear blue shores to explore.</p>
+        <a class="hero-button" href="#destinations">Explore Destinations <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="container hero-caption">Malapascua Island, Cebu</div>
+    </section>
+
+    <section class="destinations" id="destinations" aria-labelledby="destinations-title">
+      <div class="container">
+        <h2 id="destinations-title">Where to go in Cebu</h2>
+        <p class="section-intro">Find a place that fits your trip, from Cebu City’s historic streets to the beaches of the north.</p>
+
+        <!-- Both controls work together to narrow the same list. -->
+        <div class="filters">
+          <div class="filter-field">
+            <label for="destination-search">Search destinations</label>
+            <input id="destination-search" type="search" placeholder="Try Kawasan Falls">
+          </div>
+          <div class="filter-field">
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+              <option value="all">All</option>
+              <option value="historical">Historical</option>
+              <option value="beaches">Beaches</option>
+              <option value="nature">Nature</option>
+              <option value="attractions">Attractions</option>
+            </select>
+          </div>
+        </div>
+        <p class="results" id="results" role="status">9 destinations</p>
+
+        <!-- Each card is written here. Its data-category matches a filter option. -->
+        <div class="card-grid">
+          <article class="card" data-category="historical">
+            <img src="images/magellans-cross.jpg" alt="Tiled roof of the Magellan’s Cross pavilion in Cebu City" width="864" height="576">
+            <div class="card-content">
+              <p class="category">Historical</p>
+              <h3>Magellan's Cross</h3>
+              <p class="location">Cebu City</p>
+              <p class="description">A small pavilion beside the Basilica del Santo Niño houses one of Cebu’s most recognized landmarks.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="cross-details">Learn More</button>
+              <p class="details" id="cross-details" hidden>Look up at the painted ceiling, which depicts the planting of the cross and recalls the arrival of Magellan’s expedition in 1521.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="historical">
+            <img src="images/fort-san-pedro.jpg" alt="Stone entrance to Fort San Pedro" width="960" height="540">
+            <div class="card-content">
+              <p class="category">Historical</p>
+              <h3>Fort San Pedro</h3>
+              <p class="location">Cebu City</p>
+              <p class="description">A Spanish-era stone fort stands beside Plaza Independencia near Cebu City’s waterfront.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="fort-details">Learn More</button>
+              <p class="details" id="fort-details" hidden>Walk around the triangular fort and look for its three bastions, which once formed part of the city’s defenses.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="attractions">
+            <img src="images/temple-of-leah.jpg" alt="Classical columns at the Temple of Leah" width="960" height="1280">
+            <div class="card-content">
+              <p class="category">Attractions</p>
+              <h3>Temple of Leah</h3>
+              <p class="location">Busay, Cebu City</p>
+              <p class="description">This hillside monument pairs classical columns and a broad terrace with views over Cebu City.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="temple-details">Learn More</button>
+              <p class="details" id="temple-details" hidden>Teodorico Adarna commissioned the monument in memory of his wife, Leah. A statue of her stands inside the main hall.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="attractions">
+            <img src="images/sirao-garden.jpg" alt="Flowers growing at Sirao Garden" width="960" height="720" loading="lazy">
+            <div class="card-content">
+              <p class="category">Attractions</p>
+              <h3>Sirao Garden</h3>
+              <p class="location">Sirao, Cebu City</p>
+              <p class="description">Colorful flowerbeds fill this hillside garden in the uplands of Cebu City.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="sirao-details">Learn More</button>
+              <p class="details" id="sirao-details" hidden>Follow the paths between flowerbeds for different views of the garden and surrounding hills. The flowers on display vary with the season.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="nature">
+            <img src="images/kawasan-falls.jpg" alt="Kawasan Falls flowing into a turquoise pool" width="960" height="482" loading="lazy">
+            <div class="card-content">
+              <p class="category">Nature</p>
+              <h3>Kawasan Falls</h3>
+              <p class="location">Badian, Cebu</p>
+              <p class="description">A series of waterfalls pours into turquoise pools in a forested river valley in southern Cebu.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="kawasan-details">Learn More</button>
+              <p class="details" id="kawasan-details" hidden>The best-known cascade drops into a wide pool. Guided canyoneering trips follow parts of the river upstream of the falls.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="beaches">
+            <img src="images/moalboal.jpg" alt="A school of sardines above the seafloor in Moalboal" width="2182" height="1242" loading="lazy">
+            <div class="card-content">
+              <p class="category">Beaches</p>
+              <h3>Moalboal</h3>
+              <p class="location">Southwestern Cebu</p>
+              <p class="description">This coastal town is known for snorkeling, coral reefs, and the sardine run off Panagsama Beach.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="moalboal-details">Learn More</button>
+              <p class="details" id="moalboal-details" hidden>Look for schools of sardines near Panagsama’s reef edge. Basdaku, also called White Beach, is another stop with a long sandy shoreline.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="beaches">
+            <img src="images/bantayan-island.jpg" alt="Shoreline in Santa Fe on Bantayan Island" width="960" height="720" loading="lazy">
+            <div class="card-content">
+              <p class="category">Beaches</p>
+              <h3>Bantayan Island</h3>
+              <p class="location">Off northwestern Cebu</p>
+              <p class="description">Wide, pale-sand beaches and shallow blue water make Santa Fe a popular stop on Bantayan Island.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="bantayan-details">Learn More</button>
+              <p class="details" id="bantayan-details" hidden>Explore the shoreline near Kota Beach in Santa Fe, then head inland to Bantayan town to see its historic Saints Peter and Paul Parish Church.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="nature">
+            <img src="images/osmena-peak.jpg" alt="Jagged green ridges around Osmeña Peak" width="960" height="499" loading="lazy">
+            <div class="card-content">
+              <p class="category">Nature</p>
+              <h3>Osmeña Peak</h3>
+              <p class="location">Dalaguete, Cebu</p>
+              <p class="description">A hike above the highland village of Mantalongon opens onto rows of jagged limestone hills.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="peak-details">Learn More</button>
+              <p class="details" id="peak-details" hidden>On a clear day, the summit looks over southwestern Cebu toward the Tañon Strait. Clouds can roll across the ridge and change the view quickly.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="beaches">
+            <img src="images/malapascua-island.jpg" alt="Turquoise water off a sandy beach on Malapascua Island" width="1280" height="853" loading="lazy">
+            <div class="card-content">
+              <p class="category">Beaches</p>
+              <h3>Malapascua Island</h3>
+              <p class="location">Daanbantayan, Cebu</p>
+              <p class="description">A small island off Cebu’s northern tip is known for sandy beaches and nearby dive sites.</p>
+              <button class="learn-button" type="button" aria-expanded="false" aria-controls="malapascua-details">Learn More</button>
+              <p class="details" id="malapascua-details" hidden>Walk along Bounty Beach on the island’s southern shore. Offshore dive sites are known for sightings of thresher sharks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about-content">
+        <div>
+          <h2 id="about-title">About Cebu</h2>
+          <p>Cebu is an island province in Central Visayas, Philippines. Cebu City’s historic landmarks, the main island’s waterfalls and ridges, and the islands off its coast offer very different ways to explore the province.</p>
+          <p>This guide helps local and international visitors find recommended places, compare what each destination offers, and decide where to start.</p>
+        </div>
+        <figure>
+          <img src="images/osmena-peak.jpg" alt="View across the highlands of southern Cebu from Osmeña Peak" width="960" height="499" loading="lazy">
+          <figcaption>Osmeña Peak, Dalaguete</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a class="footer-brand" href="#home">Discover Cebu: Your Travel Guide</a>
+        <p>From historic streets to island shores.</p>
+      </div>
+      <div class="footer-meta">
+        <small>© 2026 Discover Cebu</small>
+        <a href="README.md#photo-credits">Photo credits and project guide</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
