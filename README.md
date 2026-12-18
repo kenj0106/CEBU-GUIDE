@@ -1,41 +1,66 @@
-# CEBU-GUIDE
+# Discover Cebu
 
-Discover Cebu is a student project. [Open the guide](https://kenj0106.github.io/CEBU-GUIDE/) · [Photo credits](#photo-credits) · [Original Node.js and Express backup](https://github.com/kenj0106/CEBU-GUIDE/tree/backup/node-express)
+[Explore the guide](https://kenj0106.github.io/CEBU-GUIDE/) · [Admin dashboard](https://kenj0106.github.io/CEBU-GUIDE/admin.html) · [Photo credits](#photo-credits)
 
-## Current status
+Discover Cebu is a student-built travel guide to Cebu, Philippines. Browse beaches, historical sites, nature spots and local attractions, or search by name. Try `Osmena` to find Osmeña Peak even without the accent.
 
-GitHub Pages serves the guide. The Firebase version uses Cloud Firestore for destinations and reviews and Firebase Authentication for admin email and password sign-in. No Express server, Render account or SQL database is required. While firebase-config.js is empty, the nine original cards, search and filters work independently. The review form and dashboard link stay hidden.
+## Using the guide
 
-## First-time setup for the project owner
+**Visitors** can open a destination for more details, read approved reviews and submit a rating from 1 to 5 with a comment of up to 500 characters. No account is required.
 
-1. Sign in to the [Firebase console](https://console.firebase.google.com/) with a Google account. Create a dedicated project named Discover Cebu, keep the Spark plan and skip Analytics. Avoid using a project that already stores unrelated data.
-2. Register a **Web app** using the web icon and name it Cebu Guide. Skip Hosting because GitHub Pages serves the files. Keep the Web app configuration available for step 6.
-3. In Firestore Database, create the default database in production mode. Choose a location near your users. Open Rules, replace the new project's rules with the contents of [firestore.rules](firestore.rules) and publish. GitHub commits alone do not publish rules. Never enable unrestricted test access.
-4. In Authentication enable Email/Password. Under Users add the administrator with a private password and copy the UID. Under Settings → Authorised domains add kenj0106.github.io if absent.
-5. In Firestore Data create a collection named **admins**. Use the exact UID as the document ID and add a string field named role with value admin. The existence of that UID document grants access. Delete it to revoke access. Signing up alone never grants admin privileges.
-6. Copy apiKey, authDomain, projectId and appId from Project settings → Your apps into the matching fields in [firebase-config.js](firebase-config.js). Leave the configured check intact. Commit the file on main. Only the public web settings belong in the repository. Never upload an admin password, private key, access token or service account JSON.
-7. Once Pages updates, open [Admin](https://kenj0106.github.io/CEBU-GUIDE/admin.html) and sign in. The first authorised login imports the nine places and records settings/guide in one transaction. Refresh the visitor page. If a place was later deleted, signing in again will not recreate it.
+**Administrators** sign in to add, edit or delete destinations and moderate reviews. Only approved reviews count towards a destination’s average rating. The public feed shows the ten most recent approved reviews. Refresh the guide to see changes.
 
-## Team demonstration
+## How it works
 
-Search for Osmena under Nature. Change the category to Beaches and confirm there are no results. Submit a review of Moalboal. Refresh the admin dashboard and open Reviews → Pending. Approve the comment, then reload the public guide to see the rating. Reject it to remove it from the public feed. Add and edit a temporary destination. Delete only the test entry because deletion also removes its reviews.
+GitHub Pages serves the HTML, CSS, JavaScript and photographs. The browser connects directly to Cloud Firestore and Firebase Authentication. There is no build step.
 
-## Implementation and limits
+| Files | Purpose |
+| --- | --- |
+| [index.html](index.html) · [index.js](index.js) | Visitor guide, search, filters and reviews |
+| [admin.html](admin.html) · [admin.js](admin.js) | Destination editor and review moderation |
+| [database.js](database.js) · [firebase-config.js](firebase-config.js) | Firebase connection, sign-in and data access |
+| [firestore.rules](firestore.rules) | Access control and validation for database writes |
+| [destinations.json](destinations.json) · [images](images/) | Nine starter destinations and the editor’s photo choices |
 
-- index.js filters names and categories in the browser after loading Firestore once. It ignores accents. Refresh to see new data. If Firestore is unavailable, the labelled offline copy can contain outdated destinations.
-- database.js calls the browser SDK. Destinations are in destinations/{id}. Reviews reference place_id and store a score, comment, server time and moderation status. Only approved reviews contribute to ratings. The public feed displays the latest ten.
-- admin.js uses tab-session persistence. Firestore rules enforce access on the server. Only administrators can change places or moderate reviews. Public submissions must be pending and use a valid place, a score of 1–5 and a comment of up to 500 characters.
-- Photos stay in images. The editor uses the credited photo choices from destinations.json. Old SQLite or PostgreSQL data stays separate. No private review records were imported.
-- This small class project loads all approved comments to calculate averages. Anonymous submissions have no server rate limiter. Monitor usage and add abuse protection before a wider launch. Deleting a place and cleaning up its reviews are separate operations. If interrupted, check Firestore for orphaned reviews.
-- The original Express server and key-based admin are preserved on the backup branch. The optional Node scripts on main only preview the static files and run checks.
+If Firestore is unavailable, the guide falls back to a built-in copy of the destinations. That copy may be out of date.
 
-## Verification
+## Preview and test
 
-Run npm test with Node 24 for static checks and npm start for a local preview at http://127.0.0.1:3000/. Use a web server because browser modules require HTTP.
+From the repository root, use Python 3 to serve the files locally.
 
-The Firebase Authentication and Firestore emulators were used for initial import, admin sign-in, adding, editing and deleting a place, search, review submission and approval, sign-out and unauthorised write checks. These tests used a disposable project. Repeat the demonstration after connecting a live project.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-To test locally without a cloud project, use the Firebase CLI with Java 21 and run `firebase emulators:start --only auth,firestore --project demo-cebu`. In a local copy only, set projectId to demo-cebu, apiKey to demo-key and appId to demo-app. The SDK connects to local ports 9099 and 8080 on localhost or 127.0.0.1. Provision an emulator user and matching admins document through the emulator APIs. Never publish the demo settings.
+Open [the local guide](http://127.0.0.1:8000/). **The default configuration connects to the live database**, so local edits and review submissions affect the public project. Use a separate Firebase project for write tests.
+
+Run `python3 -m unittest` to check the starter data, image paths, page links and initial visibility of the review and admin controls. These checks run offline.
+
+### Check the review workflow
+
+In a test project, submit a review for Moalboal. Confirm it stays hidden until an administrator approves it under **Reviews → Pending**. Refresh the guide and check the comment and rating. Reject the review, refresh again and confirm the rating updates.
+
+## Administrator access
+
+1. In Firebase Authentication, enable **Email/Password** and add the user under **Users**. Copy the user’s UID.
+2. In Firestore, create a document in `admins` using that exact UID as its ID. Add a string field named `role` with the value `admin`.
+3. Sign in to the dashboard with the new account. To revoke access, delete the matching `admins/{uid}` document. The rules check whether the document exists, so changing the role field alone leaves access in place.
+
+<details>
+<summary>Set up a separate Firebase project</summary>
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com/), register a web app and create the default Firestore database in production mode.
+2. Copy [firestore.rules](firestore.rules) into **Firestore Database → Rules** and publish. Repeat this whenever you change the rules in GitHub.
+3. In your local copy of [firebase-config.js](firebase-config.js), replace the web settings with those from the new project. Keep the `configured` check. Keep passwords, service account files and private keys out of Git.
+4. Follow the administrator steps above in the new project. Add your preview or deployment hostname to Authentication’s authorised domains if needed.
+5. Open the dashboard on your own preview or deployment. The first authorised sign-in imports the nine starter destinations and creates `settings/guide`. Later sign-ins leave your edits and deletions intact.
+
+</details>
+
+## Maintenance notes
+
+- Deleting a destination also starts a separate cleanup of its reviews. If interrupted, check for reviews that still reference the deleted destination.
+- The guide reads all approved reviews to calculate averages. Monitor Firestore usage and add abuse protection before promoting the site to a larger audience.
 
 ## Photo credits
 
