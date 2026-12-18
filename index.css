@@ -1,338 +1,155 @@
-/* Colors and spacing shared by the whole site. */
+/* Shared by the guide and dashboard */
 :root {
   --ocean: #07516a;
   --deep-blue: #092e3d;
   --muted: #45616a;
   --mint: #dcf3e8;
   --pale: #f4faf8;
-  --white: #fff;
-  --border: #cbdfda;
-  --shadow: 0 8px 24px rgba(9, 46, 61, 0.08);
+  --border: 1px solid #cbdfda;
+  --shadow: 0 8px 24px rgba(9, 46, 61, .08);
 }
 
 * { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 86px;
-}
-
+[hidden] { display: none !important; }
+html { scroll-padding-top: 86px; }
 body {
   margin: 0;
+  font: 1rem/1.6 Arial, sans-serif;
   color: var(--deep-blue);
-  background: var(--white);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  background: white;
 }
-
-[hidden] { display: none !important; }
-
-img { display: block; max-width: 100%; }
+.container { width: min(1120px, 100% - 48px); margin-inline: auto; }
+img { display: block; max-width: 100%; object-fit: cover; }
 a { color: inherit; }
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-
-:focus-visible {
-  outline: 3px solid #167c9c;
-  outline-offset: 4px;
-}
-
-.container {
-  width: min(1120px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-/* The header stays visible while visitors move between sections. */
-.site-header {
-  position: sticky;
-  z-index: 1;
-  top: 0;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-content, .site-nav {
-  display: flex;
-  align-items: center;
-}
-
-.header-content {
-  min-height: 72px;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand, .footer-brand {
-  color: inherit;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.brand {
-  font-size: 1.35rem;
-  letter-spacing: -0.055em;
-}
-
-.brand span { color: var(--ocean); }
-
-.site-nav { gap: 28px; }
-
-.site-nav a, .menu-button {
-  color: var(--deep-blue);
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.site-nav a { text-decoration: none; }
-.site-nav a:hover { color: var(--ocean); text-decoration: underline; }
-
-.menu-button {
-  display: none;
-  padding: 7px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--pale);
-}
-
-/* The dark gradient keeps text readable over the real beach photograph. */
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 570px;
-  padding: 70px 0 88px;
-  color: var(--white);
-  background-color: var(--deep-blue);
-  background-image: linear-gradient(90deg, rgba(5, 38, 51, 0.94), rgba(5, 38, 51, 0.68) 46%, rgba(5, 38, 51, 0.12) 100%), url("images/malapascua-island.jpg");
-  background-position: center, center 56%;
-  background-size: cover;
-}
-
-.eyebrow {
-  margin: 0 0 16px;
-  color: #c9f4e4;
-  font-size: 0.77rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
+:focus-visible { outline: 3px solid #167c9c; outline-offset: 4px; }
+.hero-button:focus-visible, .footer a:focus-visible { outline-color: white; }
 
 h1, h2, h3 { line-height: 1.08; }
-
-.hero h1 {
-  max-width: 710px;
-  margin: 0;
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  letter-spacing: -0.065em;
-}
-
-.hero-intro {
-  max-width: 490px;
-  margin: 23px 0 27px;
-  color: #edf8f6;
-  font-size: 1.08rem;
-}
-
-.hero-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 15px;
-  padding: 12px 19px;
-  border-radius: 8px;
+h1, .card h3, .section-intro, .about figure { margin: 0; }
+h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; }
+label, button { font-weight: bold; }
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
   color: var(--deep-blue);
-  background: var(--mint);
-  font-weight: 700;
-  text-decoration: none;
+  background: white;
+  border: 1px solid #9fbab9;
+  border-radius: 7px;
+}
+button { cursor: pointer; }
+input, select, textarea { width: 100%; font-weight: normal; }
+
+/* Navigation */
+.site-header {
+  position: sticky; top: 0; z-index: 1;
+  background: white; border-bottom: var(--border);
+}
+.header-content, .site-nav, .hero { display: flex; align-items: center; }
+.header-content { min-height: 72px; justify-content: space-between; gap: 20px; }
+.brand, .footer-brand { font-weight: 800; text-decoration: none; }
+.brand { font-size: 1.35rem; letter-spacing: -.055em; }
+.brand span, .site-nav a:hover { color: var(--ocean); }
+.site-nav { gap: 28px; }
+.site-nav a, .menu-button { font-size: .92rem; font-weight: bold; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.menu-button {
+  display: none; padding: 7px 14px;
+  background: var(--pale); border: var(--border); border-radius: 8px;
 }
 
+/* Beach banner */
+.hero {
+  position: relative;
+  min-height: 570px; padding: 70px 0 88px;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(5,38,51,.94), rgba(5,38,51,.68) 46%, rgba(5,38,51,.12)) center / cover,
+    var(--deep-blue) url("images/malapascua-island.jpg") center 56% / cover;
+}
+.eyebrow, .category { font-size: .77rem; font-weight: bold; }
+.eyebrow {
+  margin: 0 0 16px; color: #c9f4e4;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.hero h1 { max-width: 710px; font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: -.065em; }
+.hero-intro { max-width: 490px; margin: 23px 0 27px; color: #edf8f6; font-size: 1.08rem; }
+.hero-button {
+  display: inline-flex; align-items: center; gap: 15px;
+  padding: 12px 19px; border-radius: 8px;
+  background: var(--mint); color: var(--deep-blue);
+  font-weight: bold; text-decoration: none;
+}
 .hero-button:hover { background: #bcead5; }
-.hero-button:focus-visible { outline-color: var(--white); }
-
 .hero-caption {
-  position: absolute;
-  right: 0;
-  bottom: 20px;
-  left: 0;
-  text-align: right;
-  font-size: 0.85rem;
+  position: absolute; inset: auto 0 20px;
+  text-align: right; font-size: .85rem;
   text-shadow: 0 1px 5px #001e2b, 0 1px 7px #001e2b;
 }
 
+/* Search and review forms */
 .destinations { padding: 68px 0 76px; background: var(--pale); }
-
-h2 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.05em;
-}
-
-.section-intro { margin: 0; color: var(--muted); }
-
+.reviews { padding: 48px 0; background: var(--pale); }
+.section-intro, .results, .description, .details, .about p, figcaption { color: var(--muted); }
+.filters, .card { background: white; border: var(--border); }
 .filters {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 18px;
-  margin-top: 26px;
-  padding: 16px 19px 18px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--white);
+  display: grid; grid-template-columns: 2fr 1fr; gap: 18px;
+  margin-top: 26px; padding: 16px 19px 18px; border-radius: 12px;
 }
+.filter-field, .reviews label { min-width: 0; }
+.filter-field label { display: block; margin-bottom: 5px; font-size: .87rem; }
+.filter-field input, .filter-field select { min-height: 44px; padding: 8px 11px; }
+.results { margin: 17px 0 14px; font-size: .9rem; }
+.reviews select, .reviews textarea { display: block; margin-top: 6px; padding: 10px; }
+.reviews button { place-self: end start; border-color: #91cbbb; }
+#recent article { border-top: var(--border); padding-top: 14px; overflow-wrap: anywhere; }
+#message, .location { font-weight: bold; color: var(--ocean); }
 
-.filter-field { min-width: 0; }
-
-.filter-field label {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 0.87rem;
-  font-weight: 700;
-}
-
-.filter-field input, .filter-field select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 11px;
-  border: 1px solid #9fbab9;
-  border-radius: 7px;
-  background: var(--white);
-  color: var(--deep-blue);
-}
-
-.results {
-  margin: 17px 0 14px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* Three columns on desktop, two on tablets, one on small phones. */
+/* Destination cards */
 .card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
 }
-
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--white);
-  box-shadow: var(--shadow);
-}
-
-.card:hover { box-shadow: 0 10px 25px rgba(9, 46, 61, 0.15); }
-
-.card img, .about img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  background: var(--mint);
-}
-
+.card, .card-content { display: flex; flex-direction: column; }
+.card { overflow: hidden; border-radius: 14px; box-shadow: var(--shadow); }
+.card:hover { box-shadow: 0 10px 25px rgba(9, 46, 61, .15); }
+.card img, .about img { width: 100%; height: auto; background: var(--mint); }
 .card img { aspect-ratio: 16 / 10; }
 .card img[src$="temple-of-leah.jpg"] { object-position: center 40%; }
-
-.card-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-}
-
+.card-content { flex: 1; align-items: flex-start; padding: 20px; }
 .category {
-  margin: 0 0 12px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  color: #18523f;
-  background: var(--mint);
-  font-size: 0.77rem;
-  font-weight: 700;
+  margin: 0 0 12px; padding: 3px 10px; border-radius: 20px;
+  color: #18523f; background: var(--mint);
 }
-
-.card h3 {
-  margin: 0;
-  font-size: 1.4rem;
-  letter-spacing: -0.035em;
-}
-
-.location {
-  margin: 5px 0 0;
-  color: var(--ocean);
-  font-size: 0.87rem;
-  font-weight: 700;
-}
-
-.description, .details { color: var(--muted); font-size: 0.95rem; }
+.card h3 { font-size: 1.4rem; letter-spacing: -.035em; }
+.location { margin: 5px 0 0; font-size: .87rem; }
+.description, .details { font-size: .95rem; }
 .description { margin: 12px 0 17px; }
-
 .learn-button {
-  min-height: 42px;
-  margin-top: auto;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--white);
-  color: var(--ocean);
-  font-size: 0.9rem;
-  font-weight: 700;
+  min-height: 42px; margin-top: auto; padding: 6px 12px;
+  border: var(--border); color: var(--ocean); font-size: .9rem;
 }
-
 .learn-button:hover { background: var(--mint); border-color: var(--ocean); }
+.details { width: 100%; margin: 13px 0 0; padding-top: 13px; border-top: var(--border); }
 
-.details {
-  width: 100%;
-  margin: 13px 0 0;
-  padding-top: 13px;
-  border-top: 1px solid var(--border);
-}
-
+/* About and footer */
 .about { padding: 66px 0; }
-
 .about-content {
-  display: grid;
-  grid-template-columns: 1fr 0.9fr;
-  align-items: center;
-  gap: 48px;
+  display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 48px;
 }
-
-.about p { color: var(--muted); }
-.about figure { margin: 0; }
-
-.about img {
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-}
-
-.about figcaption {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.footer { padding: 31px 0; color: var(--white); background: var(--deep-blue); }
-
+.about img { aspect-ratio: 16 / 9; border-radius: 14px; }
+figcaption { margin-top: 7px; font-size: .85rem; }
+.footer { padding: 31px 0; color: white; background: var(--deep-blue); }
 .footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
 }
-
 .footer p { margin: 5px 0 0; color: #c8e4e8; }
-
 .footer-meta {
-  display: grid;
-  justify-items: end;
-  gap: 4px;
-  color: #c8e4e8;
-  font-size: 0.85rem;
+  display: grid; justify-items: end; gap: 4px;
+  color: #c8e4e8; font-size: .85rem;
 }
-
 .footer-meta small { font-size: inherit; }
-.footer a:focus-visible { outline-color: var(--white); }
 
+/* Tablet and phone layouts */
 @media (max-width: 900px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -342,48 +159,16 @@ h2 {
   .container { width: calc(100% - 32px); }
   .header-content { min-height: 60px; flex-wrap: wrap; gap: 0; }
   .menu-button.ready { display: block; }
-
   .site-nav {
-    flex-basis: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-bottom: 10px;
+    flex-basis: 100%; flex-direction: column; align-items: stretch;
+    gap: 0; padding-bottom: 10px;
   }
-
-  .site-nav.ready:not(.open) { display: none; }
+  .site-nav.ready:not(.open), .hero-break { display: none; }
   .site-nav a { padding: 8px 0; }
-
-  .hero {
-    min-height: 490px;
-    padding: 60px 0 70px;
-    background-position: center, 62% center;
-  }
-
-  .hero-break { display: none; }
+  .hero { min-height: 490px; padding: 60px 0 70px; background-position: center, 62% center; }
   .hero-intro { font-size: 1rem; }
   .destinations, .about { padding: 44px 0; }
-
-  .filters, .card-grid, .about-content {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
+  .filters, .card-grid, .about-content { grid-template-columns: 1fr; gap: 14px; }
   .footer-content { flex-direction: column; }
   .footer-meta { justify-items: start; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-.reviews { background: var(--pale); padding: 48px 0; }
-.reviews label { font-weight: bold; min-width: 0; }
-.reviews select, .reviews textarea {
-  display: block; width: 100%; margin-top: 6px; padding: 10px;
-  border: 1px solid #9fbab9; border-radius: 7px; font: inherit;
-  font-weight: normal; background: white; color: inherit;
-}
-.reviews button { align-self: end; justify-self: start; border: 1px solid #91cbbb; }
-#recent article { border-top: 1px solid var(--border); padding-top: 14px; overflow-wrap: anywhere; }
-#message { font-weight: bold; color: var(--ocean); }
