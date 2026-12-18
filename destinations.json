@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cross-details",
+    "category": "historical",
+    "name": "Magellan's Cross",
+    "image": "images/magellans-cross.jpg",
+    "alt": "Tiled roof of the Magellan’s Cross pavilion in Cebu City",
+    "location": "Cebu City",
+    "description": "A small pavilion beside the Basilica del Santo Niño houses one of Cebu’s most recognized landmarks.",
+    "details": "Look up at the painted ceiling, which depicts the planting of the cross and recalls the arrival of Magellan’s expedition in 1521."
+  },
+  {
+    "id": "fort-details",
+    "category": "historical",
+    "name": "Fort San Pedro",
+    "image": "images/fort-san-pedro.jpg",
+    "alt": "Stone entrance to Fort San Pedro",
+    "location": "Cebu City",
+    "description": "A Spanish-era stone fort stands beside Plaza Independencia near Cebu City’s waterfront.",
+    "details": "Walk around the triangular fort and look for its three bastions, which once formed part of the city’s defenses."
+  },
+  {
+    "id": "temple-details",
+    "category": "attractions",
+    "name": "Temple of Leah",
+    "image": "images/temple-of-leah.jpg",
+    "alt": "Classical columns at the Temple of Leah",
+    "location": "Busay, Cebu City",
+    "description": "This hillside monument pairs classical columns and a broad terrace with views over Cebu City.",
+    "details": "Teodorico Adarna commissioned the monument in memory of his wife, Leah. A statue of her stands inside the main hall."
+  },
+  {
+    "id": "sirao-details",
+    "category": "attractions",
+    "name": "Sirao Garden",
+    "image": "images/sirao-garden.jpg",
+    "alt": "Flowers growing at Sirao Garden",
+    "location": "Sirao, Cebu City",
+    "description": "Colorful flowerbeds fill this hillside garden in the uplands of Cebu City.",
+    "details": "Follow the paths between flowerbeds for different views of the garden and surrounding hills. The flowers on display vary with the season."
+  },
+  {
+    "id": "kawasan-details",
+    "category": "nature",
+    "name": "Kawasan Falls",
+    "image": "images/kawasan-falls.jpg",
+    "alt": "Kawasan Falls flowing into a turquoise pool",
+    "location": "Badian, Cebu",
+    "description": "A series of waterfalls pours into turquoise pools in a forested river valley in southern Cebu.",
+    "details": "The best-known cascade drops into a wide pool. Guided canyoneering trips follow parts of the river upstream of the falls."
+  },
+  {
+    "id": "moalboal-details",
+    "category": "beaches",
+    "name": "Moalboal",
+    "image": "images/moalboal.jpg",
+    "alt": "A school of sardines above the seafloor in Moalboal",
+    "location": "Southwestern Cebu",
+    "description": "This coastal town is known for snorkeling, coral reefs, and the sardine run off Panagsama Beach.",
+    "details": "Look for schools of sardines near Panagsama’s reef edge. Basdaku, also called White Beach, is another stop with a long sandy shoreline."
+  },
+  {
+    "id": "bantayan-details",
+    "category": "beaches",
+    "name": "Bantayan Island",
+    "image": "images/bantayan-island.jpg",
+    "alt": "Shoreline in Santa Fe on Bantayan Island",
+    "location": "Off northwestern Cebu",
+    "description": "Wide, pale-sand beaches and shallow blue water make Santa Fe a popular stop on Bantayan Island.",
+    "details": "Explore the shoreline near Kota Beach in Santa Fe, then head inland to Bantayan town to see its historic Saints Peter and Paul Parish Church."
+  },
+  {
+    "id": "peak-details",
+    "category": "nature",
+    "name": "Osmeña Peak",
+    "image": "images/osmena-peak.jpg",
+    "alt": "Jagged green ridges around Osmeña Peak",
+    "location": "Dalaguete, Cebu",
+    "description": "A hike above the highland village of Mantalongon opens onto rows of jagged limestone hills.",
+    "details": "On a clear day, the summit looks over southwestern Cebu toward the Tañon Strait. Clouds can roll across the ridge and change the view quickly."
+  },
+  {
+    "id": "malapascua-details",
+    "category": "beaches",
+    "name": "Malapascua Island",
+    "image": "images/malapascua-island.jpg",
+    "alt": "Turquoise water off a sandy beach on Malapascua Island",
+    "location": "Daanbantayan, Cebu",
+    "description": "A small island off Cebu’s northern tip is known for sandy beaches and nearby dive sites.",
+    "details": "Walk along Bounty Beach on the island’s southern shore. Offshore dive sites are known for sightings of thresher sharks."
+  }
+]

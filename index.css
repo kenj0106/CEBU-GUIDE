@@ -376,3 +376,14 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.reviews { background: var(--pale); padding: 48px 0; }
+.reviews label { font-weight: bold; min-width: 0; }
+.reviews select, .reviews textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px;
+  border: 1px solid #9fbab9; border-radius: 7px; font: inherit;
+  font-weight: normal; background: white; color: inherit;
+}
+.reviews button { align-self: end; justify-self: start; border: 1px solid #91cbbb; }
+#recent article { border-top: 1px solid var(--border); padding-top: 14px; overflow-wrap: anywhere; }
+#message { font-weight: bold; color: var(--ocean); }

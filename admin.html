@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guide management · Discover Cebu</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script defer src="admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container bar">
+        <a class="brand" href="/">Discover Cebu.</a>
+        <div>
+          <a href="/">View guide</a>
+          <button id="logout" hidden>Sign out</button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <p id="notice" role="status"></p>
+      <form id="login" hidden>
+        <p class="tag">DISCOVER CEBU</p>
+        <h1>Admin sign-in</h1>
+        <label
+          >Private admin key<input
+            name="key"
+            type="password"
+            required
+            maxlength="128"
+            autocomplete="current-password"
+        /></label>
+        <button class="primary">Sign in</button>
+      </form>
+      <section id="dashboard" hidden>
+        <div class="bar">
+          <div>
+            <p class="tag">GUIDE MANAGEMENT</p>
+            <h1>Dashboard</h1>
+          </div>
+          <button id="refresh">Refresh</button>
+        </div>
+        <div class="metrics">
+          <div>Destinations<strong id="total"></strong></div>
+          <div>Pending reviews<strong id="pending"></strong></div>
+          <div>Published reviews<strong id="published"></strong></div>
+        </div>
+        <div class="tabs">
+          <button id="placesTab" aria-pressed="true">Destinations</button
+          ><button id="reviewsTab" aria-pressed="false">Reviews</button>
+        </div>
+        <section id="places">
+          <div class="bar">
+            <h2>Places</h2>
+            <button class="primary" id="add">Add destination</button>
+          </div>
+          <div id="list"></div>
+        </section>
+        <section id="reviews" hidden>
+          <div class="bar">
+            <h2>Visitor reviews</h2>
+            <select id="filter" aria-label="Review status">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="all">All reviews</option>
+            </select>
+          </div>
+          <div id="queue"></div>
+        </section>
+      </section>
+    </main>
+    <dialog id="editor" aria-labelledby="title">
+      <form id="edit">
+        <div class="bar">
+          <h2 id="title">Add destination</h2>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+        <label>Name<input name="name" maxlength="90" required /></label>
+        <label
+          >Location<input name="location" maxlength="100" required
+        /></label>
+        <label
+          >Category<select name="category">
+            <option value="historical">Historical</option>
+            <option value="nature">Nature</option>
+            <option value="beaches">Beaches</option>
+            <option value="attractions">Attractions</option>
+          </select></label
+        >
+        <label>Photograph<select name="image" required></select></label>
+        <img id="preview" alt="Selected destination" />
+        <label
+          >Photo description<input name="alt" maxlength="160" required
+        /></label>
+        <label
+          >Short description<textarea
+            name="description"
+            maxlength="400"
+            rows="3"
+            required
+          ></textarea>
+        </label>
+        <label
+          >Learn More text<textarea
+            name="details"
+            maxlength="1200"
+            rows="4"
+            required
+          ></textarea>
+        </label>
+        <p id="error" role="alert"></p>
+        <button class="primary">Save destination</button>
+      </form>
+    </dialog>
+  </body>
+</html>
