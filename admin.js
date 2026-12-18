@@ -1,3 +1,4 @@
+import { configured } from "./firebase-config.js";
 const $ = (id) => document.getElementById(id);
 const form = $("edit"),
   modal = $("editor");
@@ -25,20 +26,19 @@ function signedIn(value) {
     $("queue").replaceChildren();
   }
 }
-async function api(path, method = "GET", body) {
-  const response = await fetch("/api/admin/" + path, {
-    method,
-    headers: { "Content-Type": "application/json", "X-Cebu-Admin": "1" },
-    body: JSON.stringify(body),
-  });
-  if (response.status === 401) signedIn(false);
-  if (response.status === 204) return;
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok)
-    throw Error(
-      result.error || "Unable to complete this action. Refresh and try again.",
-    );
-  return result;
+async function api(path, method, body) {
+  if (!configured)
+    throw Error("Firebase setup is pending. See the GitHub README.");
+  const { adminAction } = await import("./database.js");
+  try {
+    return await adminAction(path, method, body);
+  } catch (e) {
+    if (e.code === "permission-denied" || e.code?.startsWith("auth/"))
+      signedIn(false);
+    if (e.code?.startsWith("auth/"))
+      throw Error("Sign-in failed. Check your email and password.");
+    throw e;
+  }
 }
 function showError(e) {
   $(modal.open ? "error" : "notice").textContent = e.message;
@@ -184,7 +184,7 @@ form.onsubmit = async (e) => {
 $("login").onsubmit = async (e) => {
   e.preventDefault();
   try {
-    await api("login", "POST", { key: $("login").elements.key.value.trim() });
+    await api("login", "POST", Object.fromEntries(new FormData($("login"))));
     $("login").reset();
     await refresh();
   } catch (err) {
@@ -211,7 +211,11 @@ for (const key of ["places", "reviews"])
       $(section + "Tab").setAttribute("aria-pressed", String(key === section));
     }
   };
-refresh().catch((e) => {
-  signedIn(false);
-  if (e.message !== "Sign in to continue.") showError(e);
-});
+if (!configured)
+  $("notice").textContent =
+    "Firebase setup is pending. See the project README.";
+else
+  refresh().catch((e) => {
+    signedIn(false);
+    if (e.message !== "Sign in to continue.") showError(e);
+  });

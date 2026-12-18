@@ -1,95 +1,122 @@
-// One set of queries for the local demo and the hosted PostgreSQL service.
-const seed = require("./destinations.json");
-const normalize = (s) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-const fields = [
-  "name",
-  "category",
-  "location",
-  "description",
-  "details",
-  "image",
-  "alt",
-];
-const values = (place) => [
-  ...fields.map((k) => place[k]),
-  normalize(place.name),
-];
-const insert =
-  "INSERT INTO places (id," +
-  fields.join(",") +
-  ",search_name) VALUES (?,?,?,?,?,?,?,?,?)";
-
-async function openDatabase() {
-  const postgres = process.env.DATABASE_URL;
-  let db, query;
-  if (postgres) {
-    const { Client } = require("pg");
-    db = new Client({
-      connectionString: postgres,
-      connectionTimeoutMillis: 15000,
-    });
-    await db.connect();
-    db.on("error", () => {
-      console.error("Database disconnected. Restart required.");
-      process.exit(1);
-    });
-    query = async (sql, params = []) => {
-      let n = 0;
-      return (
-        await db.query(
-          sql.replace(/\?/g, () => "$" + ++n),
-          params,
-        )
-      ).rows;
-    };
-  } else {
-    if (process.env.RENDER) throw Error("DATABASE_URL required");
-    const { DatabaseSync } = require("node:sqlite");
-    db = new DatabaseSync(
-      process.env.SQLITE_FILE || __dirname + "/feedback.sqlite",
-    );
-    db.exec("PRAGMA foreign_keys=ON");
-    query = async (sql, params = []) => db.prepare(sql).all(...params);
-  }
-  const close = () => (postgres ? db.end() : db.close());
-  await query("BEGIN");
-  try {
-    await query(
-      "CREATE TABLE IF NOT EXISTS versions (version INTEGER PRIMARY KEY)",
-    );
-    await query(`CREATE TABLE IF NOT EXISTS places (id TEXT PRIMARY KEY,
-      name TEXT NOT NULL, category TEXT NOT NULL, location TEXT NOT NULL, description TEXT NOT NULL,
-      details TEXT NOT NULL, image TEXT NOT NULL, alt TEXT NOT NULL, search_name TEXT NOT NULL UNIQUE)`);
-    await query(`CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY,
-      place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
-      rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), comment TEXT NOT NULL,
-      created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending'
-      CHECK(status IN ('pending','approved','rejected')))`);
-    if (!(await query("SELECT version FROM versions WHERE version=1")).length) {
-      for (const p of seed) await query(insert, [p.id, ...values(p)]);
-      // Import the prototype's reviews once, keeping the old table untouched.
-      const old = await query(
-        postgres
-          ? "SELECT to_regclass('feedback') AS legacy"
-          : "SELECT name AS legacy FROM sqlite_master WHERE type='table' AND name='feedback'",
-      );
-      if (old[0]?.legacy)
-        await query(`INSERT INTO reviews (id,place_id,rating,comment,created_at)
-        SELECT 'legacy-' || CAST(f.id AS TEXT),p.id,f.rating,f.comment,f.created_at
-        FROM feedback f JOIN places p ON p.name=f.destination`);
-      await query("INSERT INTO versions VALUES (1)");
-    }
-    await query("COMMIT");
-  } catch (e) {
-    await query("ROLLBACK");
-    await close();
-    throw e;
-  }
-  return { query, close };
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth,
+  setPersistence,
+  browserSessionPersistence,
+  signInWithEmailAndPassword,
+  signOut,
+  connectAuthEmulator,
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  where,
+  runTransaction,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp,
+  writeBatch,
+  connectFirestoreEmulator,
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+if (
+  firebaseConfig.projectId === "demo-cebu" &&
+  ["127.0.0.1", "localhost"].includes(location.hostname)
+) {
+  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
 }
-module.exports = { openDatabase, fields, insert, values, normalize };
+const places = collection(db, "destinations"),
+  reviews = collection(db, "reviews");
+const ready = doc(db, "settings", "guide");
+const rows = async (q) =>
+  (await getDocs(q)).docs.map((d) => ({ ...d.data(), id: d.id }));
+export async function catalogue(admin = false) {
+  if (!(await getDoc(ready)).exists())
+    throw Error("The guide is awaiting initialisation.");
+  const [items, comments] = await Promise.all([
+    rows(places),
+    rows(admin ? reviews : query(reviews, where("status", "==", "approved"))),
+  ]);
+  const byId = new Map(items.map((p) => [p.id, { ...p, total: 0, score: 0 }]));
+  for (const r of comments) {
+    const p = byId.get(r.place_id);
+    r.destination = p?.name || "Deleted destination";
+    r.created_at = r.created_at?.toMillis() || 0;
+    if (p && r.status === "approved") {
+      p.score = (p.score * p.total + r.rating) / (p.total + 1);
+      p.total++;
+    }
+  }
+  return {
+    places: [...byId.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    reviews: comments
+      .filter((r) => admin || byId.has(r.place_id))
+      .sort((a, b) => b.created_at - a.created_at),
+  };
+}
+export function submitReview({ place_id, rating, comment }) {
+  if (!comment.trim()) throw Error("Write a short review first.");
+  return addDoc(reviews, {
+    place_id,
+    rating,
+    comment: comment.trim(),
+    status: "pending",
+    created_at: serverTimestamp(),
+  });
+}
+async function dashboard() {
+  const user = auth.currentUser;
+  if (!user) throw Error("Sign in to continue.");
+  if (!(await getDoc(doc(db, "admins", user.uid))).exists()) {
+    await signOut(auth);
+    throw Error("This account has no admin access.");
+  }
+  const seed = await fetch("./destinations.json").then((r) => r.json());
+  // Initialise once, even when two administrators log in at the same time.
+  if (!(await getDoc(ready)).exists())
+    await runTransaction(db, async (tx) => {
+      if ((await tx.get(ready)).exists()) return;
+      for (const { id, ...p } of seed) {
+        if ((await tx.get(doc(places, id))).exists())
+          throw Error(
+            "Existing data detected. Check the guide before importing.",
+          );
+      }
+      for (const { id, ...p } of seed) tx.set(doc(places, id), p);
+      tx.set(ready, { ready: true });
+    });
+  return { ...(await catalogue(true)), photos: seed.map((p) => p.image) };
+}
+export async function adminAction(path, method, body) {
+  await auth.authStateReady();
+  if (path === "login") {
+    await setPersistence(auth, browserSessionPersistence);
+    return signInWithEmailAndPassword(auth, body.email.trim(), body.password);
+  }
+  if (path === "logout") return signOut(auth);
+  if (path === "dashboard") return dashboard();
+  const [resource, id] = path.split("/");
+  if (resource === "reviews")
+    return updateDoc(doc(reviews, id), { status: body.status });
+  if (method === "DELETE") {
+    await deleteDoc(doc(places, id));
+    const related = await getDocs(query(reviews, where("place_id", "==", id)));
+    for (let n = 0; n < related.size; n += 400) {
+      const batch = writeBatch(db);
+      related.docs.slice(n, n + 400).forEach((d) => batch.delete(d.ref));
+      await batch.commit();
+    }
+    return;
+  }
+  for (const key of Object.keys(body)) body[key] = body[key].trim();
+  return id ? updateDoc(doc(places, id), body) : addDoc(places, body);
+}

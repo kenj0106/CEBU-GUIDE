@@ -6,7 +6,7 @@
   <meta name="description" content="Explore recommended tourist destinations in Cebu, Philippines.">
   <title>Discover Cebu: Your Travel Guide</title>
   <link rel="stylesheet" href="index.css">
-  <script src="index.js" defer></script>
+  <script src="index.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +17,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#destinations">Destinations</a>
-        <a href="#reviews">Reviews</a>
+        <a href="#reviews" hidden>Reviews</a>
         <a href="#about">About</a>
       </nav>
     </div>
@@ -185,7 +185,7 @@
         </figure>
       </div>
     </section>
-    <section class="reviews" id="reviews" aria-labelledby="feedback-title">
+    <section class="reviews" id="reviews" hidden aria-labelledby="feedback-title">
       <div class="container">
         <h2 id="feedback-title">How was your visit?</h2>
         <p>Share a travel tip for other visitors. Approved reviews are public. Leave out personal details.</p>
@@ -214,7 +214,7 @@
         <p>From historic streets to island shores.</p>
       </div>
       <div class="footer-meta">
-        <a id="admin-link" href="admin.html">Admin sign-in</a>
+        <a id="admin-link" hidden href="admin.html">Admin sign-in</a>
         <small>© 2026 Discover Cebu</small>
         <a href="https://github.com/kenj0106/CEBU-GUIDE#photo-credits">Photo credits and project guide</a>
       </div>

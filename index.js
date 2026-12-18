@@ -1,8 +1,5 @@
-// For GitHub Pages set this to the HTTPS server origin, without a trailing slash.
-const renderOrigin = "";
-const local =
-  location.hostname !== "kenj0106.github.io" && location.protocol !== "file:";
-const origin = local ? location.origin : renderOrigin;
+import { configured } from "./firebase-config.js";
+let cloud, catalogue;
 const $ = (selector) => document.querySelector(selector);
 const grid = $(".card-grid"),
   search = $("#destination-search"),
@@ -51,13 +48,14 @@ function offline() {
   );
   grid.replaceChildren(...shown);
   count(shown.length);
-  if (origin) results.textContent += " · Offline guide, information may be out of date.";
+  if (configured)
+    results.textContent += " · Offline guide, information may be out of date.";
 }
 function card(p) {
   const node = template.cloneNode(true);
   node.dataset.category = p.category;
   const pic = node.querySelector("img");
-  pic.src = new URL(p.image, origin + "/").href;
+  pic.src = p.image;
   pic.alt = p.alt;
   node.querySelector("h3").textContent = p.name;
   node.querySelector(".category").textContent =
@@ -72,47 +70,27 @@ function card(p) {
       .append(" · " + p.score.toFixed(1) + "/5 (" + p.total + ")");
   return node;
 }
-async function request(path, options = {}) {
-  const response = await fetch(origin + "/api/" + path, {
-    signal: AbortSignal.timeout(75000),
-    ...options,
-  });
-  const data = await response.json();
-  if (!response.ok)
-    throw Error(data.error || "Refresh the guide and try again.");
-  return data;
+function load() {
+  if (!catalogue) return offline();
+  const normalize = (s) =>
+    s
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  const shown = catalogue.places.filter(
+    (p) =>
+      (category.value === "all" || category.value === p.category) &&
+      normalize(p.name).includes(normalize(search.value)),
+  );
+  grid.replaceChildren(...shown.map(card));
+  count(shown.length);
 }
-let sequence = 0,
-  timer;
-async function load() {
-  const current = ++sequence;
-  if (!origin) return offline();
-  const args = new URLSearchParams({
-    search: search.value,
-    category: category.value,
-  });
-  try {
-    const rows = await request("destinations?" + args);
-    if (current !== sequence) return;
-    grid.replaceChildren(...rows.map(card));
-    count(rows.length);
-  } catch {
-    if (current === sequence) offline();
-  }
-}
-search.oninput = () => {
-  sequence++;
-  clearTimeout(timer);
-  timer = setTimeout(load, 200);
-};
-category.onchange = () => {
-  clearTimeout(timer);
-  load();
-};
+search.oninput = category.onchange = load;
 async function reviews() {
   const recent = $("#recent");
   try {
-    const rows = await request("feedback");
+    const rows = catalogue.reviews.slice(0, 10);
     recent.textContent = rows.length ? "" : "No published reviews yet.";
     for (const row of rows) {
       const article = document.createElement("article"),
@@ -136,11 +114,7 @@ form.onsubmit = async (e) => {
   button.disabled = true;
   status.textContent = "Submitting…";
   try {
-    await request("feedback", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    await cloud.submitReview(body);
     form.reset();
     status.textContent = "Thank you. Your review is awaiting approval.";
   } catch (err) {
@@ -150,25 +124,22 @@ form.onsubmit = async (e) => {
   }
 };
 form.hidden = true;
-if (origin) {
-  $("#admin-link").href = origin + "/admin";
-  request("destinations")
-    .then((rows) => {
-      select.replaceChildren(
-        new Option("Choose a place", ""),
-        ...rows.map((p) => new Option(p.name, p.id)),
-      );
-      form.hidden = !rows.length;
-    })
-    .catch(
-      () =>
-        ($("#message").textContent =
-          "Reviews are temporarily closed. Reload to retry."),
-    );
-  reviews();
-} else {
-  $("#admin-link").hidden = true;
-  $("#reviews").hidden = true;
-  $('a[href="#reviews"]').hidden = true;
-}
 load();
+if (configured) {
+  $("#admin-link").hidden = false;
+  try {
+    cloud = await import("./database.js");
+    catalogue = await cloud.catalogue();
+    load();
+    select.replaceChildren(
+      new Option("Choose a place", ""),
+      ...catalogue.places.map((p) => new Option(p.name, p.id)),
+    );
+    form.hidden = !catalogue.places.length;
+    $("#reviews").hidden = false;
+    $('a[href="#reviews"]').hidden = false;
+    reviews();
+  } catch (e) {
+    console.warn("Using the static guide.", e.code || e.message);
+  }
+}

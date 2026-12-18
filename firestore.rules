@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      // Only the project owner provisions admins through the console.
+    }
+    match /settings/guide {
+      allow read: if true;
+      allow create: if admin() && request.resource.data == {'ready':true};
+    }
+    function text(s,n) {
+      return s is string && s.size() <= n && s.matches('(?s).*[^\\s].*');
+    }
+    match /destinations/{id} {
+      allow read: if true;
+      allow delete: if admin();
+      function validPlace(p) {
+        return p.keys().hasOnly(['name','location','description','details','category','image','alt'])
+          && text(p.name,90) && text(p.location,100) && text(p.description,400)
+          && text(p.details,1200) && text(p.alt,160)
+          && p.image.matches('images/[a-z0-9-]+[.]jpg')
+          && p.category in ['nature','beaches','historical','attractions'];
+      }
+      allow create, update: if admin() && validPlace(request.resource.data);
+    }
+    match /reviews/{id} {
+      allow read: if admin() || resource.data.status == 'approved';
+      function validReview(r) {
+        return r.keys().hasOnly(['place_id','rating','comment','status','created_at'])
+          && r.status == 'pending' && r.created_at == request.time
+          && r.rating is int && r.rating >= 1 && r.rating <= 5 && text(r.comment,500)
+          && r.place_id is string && r.place_id.matches('[a-zA-Z0-9_-]{1,80}')
+          && exists(/databases/$(database)/documents/destinations/$(r.place_id));
+      }
+      allow create: if validReview(request.resource.data);
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['pending','approved','rejected'];
+      allow delete: if admin();
+    }
+  }
+}

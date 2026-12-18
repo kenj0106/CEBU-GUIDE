@@ -6,26 +6,26 @@
     <title>Guide management · Discover Cebu</title>
     <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="admin.css" />
-    <script defer src="admin.js"></script>
+    <script type="module" src="admin.js"></script>
   </head>
   <body>
     <header>
       <div class="container bar">
-        <a class="brand" href="/">Discover Cebu.</a>
+        <a class="brand" href="./">Discover Cebu.</a>
         <div>
-          <a href="/">View guide</a>
+          <a href="./">View guide</a>
           <button id="logout" hidden>Sign out</button>
         </div>
       </div>
     </header>
     <main class="container">
       <p id="notice" role="status"></p>
-      <form id="login" hidden>
+      <form id="login" method="post" hidden>
         <p class="tag">DISCOVER CEBU</p>
         <h1>Admin sign-in</h1>
         <label
-          >Private admin key<input
-            name="key"
+          >Email<input type="email" name="email" autocomplete="username" required></label><label>Password<input
+            name="password"
             type="password"
             required
             maxlength="128"
