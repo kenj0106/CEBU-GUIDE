@@ -1,0 +1,16 @@
+#include <stdio.h>
+int main(){
+int choice;
+
+
+
+do{
+
+printf("[1] Sir Carl\n[2] Exit\nSelect choice: ");
+scanf("%d",&choice);
+printf("Hello Sir Carl!");
+}
+while(choice!=2);
+
+
+}
