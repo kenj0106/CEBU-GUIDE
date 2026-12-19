@@ -24,7 +24,7 @@ GitHub Pages serves the HTML, CSS, JavaScript and photographs. The browser conne
 
 If Firestore is unavailable, the guide falls back to a built-in copy of the destinations. That copy may be out of date.
 
-## Preview and test
+## Local preview
 
 From the repository root, use Python 3 to serve the files locally.
 
@@ -34,7 +34,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local guide](http://127.0.0.1:8000/). **The default configuration connects to the live database**, so local edits and review submissions affect the public project. Use a separate Firebase project for write tests.
 
-Run `python3 -m unittest` to check the starter data, image paths, page links and initial review visibility, and the absence of a public admin link. These checks run offline.
+### Check the public guide manually
+
+Search for `Osmena` under Nature and confirm that Osmeña Peak appears. Switch to Beaches and check that there are no matches. Clear the search, select All and check that each photograph loads. Open a card with **Learn More** and collapse it with **Show Less**.
 
 ### Check the review workflow
 
