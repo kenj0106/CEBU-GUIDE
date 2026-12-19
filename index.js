@@ -126,7 +126,6 @@ form.onsubmit = async (e) => {
 form.hidden = true;
 load();
 if (configured) {
-  $("#admin-link").hidden = false;
   try {
     cloud = await import("./database.js");
     catalogue = await cloud.catalogue();

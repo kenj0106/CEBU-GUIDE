@@ -24,5 +24,6 @@ class GuideTests(unittest.TestCase):
 
     def test_controls_hidden_before_initialisation(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
-        for control in ("reviews", "admin-link"):
-            self.assertIn(f'id="{control}" hidden', page)
+        self.assertIn('id="reviews" hidden', page)
+        self.assertNotIn("admin.html", page)
+        self.assertNotIn("admin-link", (ROOT / "index.js").read_text(encoding="utf-8"))

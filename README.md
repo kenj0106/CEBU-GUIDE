@@ -34,7 +34,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local guide](http://127.0.0.1:8000/). **The default configuration connects to the live database**, so local edits and review submissions affect the public project. Use a separate Firebase project for write tests.
 
-Run `python3 -m unittest` to check the starter data, image paths, page links and initial visibility of the review and admin controls. These checks run offline.
+Run `python3 -m unittest` to check the starter data, image paths, page links and initial review visibility, and the absence of a public admin link. These checks run offline.
 
 ### Check the review workflow
 
